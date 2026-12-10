@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="记录学业、工作与论文，也收藏日记、读书笔记和生活里的想法。">
+  <title>窗边手记</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mascot-motion.css">
+  <link rel="stylesheet" href="mascot-layout.css">
+  <script defer src="entries.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="mascot-rig.js"></script>
+  <script defer src="mascot-desk.js"></script>
+  <script defer src="mascot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-window" aria-hidden="true"></span>
+        <span>窗边手记</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#home" data-nav="home" aria-current="page">首页</a>
+        <a href="#work" data-nav="work">工作与学业</a>
+        <a href="#life" data-nav="life">生活</a>
+      </nav>
+      <button class="write-button" type="button" id="write-entry"><span aria-hidden="true">＋</span> 写一篇</button>
+    </div>
+  </header>
+
+  <main class="container" id="main-content" data-layout="home" tabindex="-1">
+    <section class="hero" id="journal-hero" aria-labelledby="hero-title">
+      <div class="hero-copy" id="hero-home-copy">
+        <h1 id="hero-title">窗边手记</h1>
+        <p>记录学业、工作与论文的进展。<br class="hero-break">也写读过的书，和生活里值得记下的片刻。</p>
+        <div class="hero-links">
+          <a href="#work" class="button button-solid">工作与学业</a>
+          <a href="#life" class="button button-outline">生活手记</a>
+        </div>
+      </div>
+      <div class="hero-copy hero-archive-copy" id="hero-archive-copy" hidden></div>
+      <div class="hero-art">
+        <div class="mascot-scene" id="mascot-scene" data-mode="home">
+          <img class="mascot-backdrop" src="assets/fatfish-nook.webp" alt="" width="1536" height="1024" fetchpriority="high">
+          <div class="mascot-actor"><img src="assets/fatfish.webp" alt="大肥鱼"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="home-view">
+
+      <section class="featured" aria-label="论文与阅读">
+        <article id="feature-work" class="feature-card feature-work"></article>
+        <article id="feature-life" class="feature-card feature-life"></article>
+      </section>
+
+      <section class="home-updates" aria-labelledby="updates-title">
+        <div class="section-heading">
+          <h2 id="updates-title">最近更新</h2>
+          <div id="home-filters" class="home-filters"></div>
+        </div>
+        <div id="home-stream" class="journal-list"></div>
+      </section>
+    </div>
+
+    <section id="content-view" hidden></section>
+    <noscript><p class="empty-state">请在浏览器中启用 JavaScript，以查看文章和写手记。</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-window" aria-hidden="true"></span><span>窗边手记</span></a>
+      <span>工作与学业 · 生活</span>
+    </div>
+  </footer>
+</body>
+</html>

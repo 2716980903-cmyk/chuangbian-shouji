@@ -1,0 +1,220 @@
+/* Keep the window scene in the same frame while the journal changes sections. */
+#journal-hero .hero-art { background: #fffcf3; }
+
+#main-content[data-layout="home"] #journal-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(27rem, 45vw, 36rem);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+}
+
+#main-content[data-layout="home"] #journal-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: auto;
+  max-width: 82%;
+  aspect-ratio: 1402 / 1122;
+  pointer-events: none;
+  background: url("assets/home-journal.webp") center / contain no-repeat;
+  opacity: .43;
+  mask-image: linear-gradient(to right, transparent, black 22%, black 92%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
+}
+
+#main-content[data-layout="home"] #journal-hero .hero-art { display: none; }
+
+@media (min-width: 711px) {
+  /* Extend just the window light beneath the copy, while the full journal stays on the right. */
+  #main-content[data-layout="home"] #journal-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 48%;
+    pointer-events: none;
+    background: url("assets/home-journal.webp") left center / auto 180% no-repeat;
+    opacity: .16;
+    mask-image: radial-gradient(ellipse closest-side, black 25%, transparent);
+  }
+}
+
+@media (max-width: 710px) {
+  #main-content[data-layout="home"] #journal-hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem;
+    padding-block: 1.65rem .8rem;
+  }
+  #main-content[data-layout="home"] #journal-hero::before {
+    position: relative;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 5 / 4;
+    background-position: center;
+    opacity: .39;
+    mask-image: linear-gradient(to bottom, transparent, black 7%, black 95%, transparent),
+      linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+
+body:has(:is([data-nav="life"], [data-nav="work"])[aria-current="page"]) {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  --body: #435044;
+  --muted: #4c594b;
+}
+
+body:has(:is([data-nav="life"], [data-nav="work"])[aria-current="page"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  max-width: 116rem;
+  margin-inline: auto;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+  opacity: .4;
+  background:
+    linear-gradient(to top, var(--paper), transparent 19%),
+    url("assets/life-desk.webp") center top / cover no-repeat;
+}
+
+body:has([data-nav="work"][aria-current="page"])::before {
+  max-width: 82rem;
+  aspect-ratio: 1;
+  max-height: 100%;
+  opacity: .30;
+  background:
+    linear-gradient(to top, var(--paper), transparent 9%),
+    url("assets/work-campus.webp") center top / contain no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+}
+
+/* Keep the paper wash near the lettering, leaving the middle of the drawing visible. */
+#journal-hero:has(:is([data-mode="life"], [data-mode="work"])) .hero-archive-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+#journal-hero:has(:is([data-mode="life"], [data-mode="work"])) .hero-archive-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2rem -2.5vw;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #f8f6eed9, #f8f6ee80 51%, transparent);
+}
+
+body:has(:is([data-nav="life"], [data-nav="work"])[aria-current="page"]) #content-view {
+  text-shadow: 0 0 4px #fffdf5, 0 1px 2px #fffdf5;
+}
+
+/* Place the square animation over its painted continuation, with a soft edge. */
+#mascot-scene[data-mode="life"]:has(.mascot-reading:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#f7f0e74d, #f7f0e74d),
+    url("assets/life-window.webp") 47% top / auto 103.6% no-repeat #f5eee6;
+}
+
+#mascot-scene[data-mode="life"] > .mascot-reading {
+  left: 50%;
+  right: auto;
+  width: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: transparent;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+#mascot-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.54;
+  border-radius: 15px;
+  background: #e5c590;
+}
+
+#mascot-scene[data-mode="work"] {
+  aspect-ratio: 4 / 3;
+}
+
+#mascot-scene > .mascot-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+#mascot-scene .mascot-actor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.hero-archive-copy .back-link { margin-bottom: .8rem; }
+.hero-archive-copy .page-header { margin-bottom: 0; }
+.hero-archive-copy .page-title {
+  margin-block: .28rem .6rem;
+  font-size: clamp(2.72rem, 4.9vw, 4.32rem);
+  letter-spacing: .015em;
+}
+.hero-archive-copy .page-summary { margin-top: .82rem; }
+.hero-archive-copy .page-kicker { margin-top: 0; font-size: .88rem; }
+
+#main-content[data-layout="archive"] > #content-view .inner-page {
+  max-width: none;
+  min-height: 20rem;
+  padding-top: .25rem;
+}
+
+#main-content[data-layout="archive"] > #content-view .thesis-note:first-child {
+  margin-top: .15rem;
+}
+
+@media (min-width: 116rem) {
+  body:has([data-nav="life"][aria-current="page"])::before {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+@media (max-width: 710px) {
+  body:has([data-nav="work"][aria-current="page"])::before {
+    top: 4rem;
+    opacity: .25;
+    mask-image: none;
+  }
+  body:has([data-nav="life"][aria-current="page"])::before {
+    height: clamp(29rem, 115vw, 40rem);
+    aspect-ratio: auto;
+    opacity: .33;
+    background-position: center, 21% top;
+  }
+  #mascot-scene { border-radius: 10px; }
+  #journal-hero .hero-copy { min-height: clamp(10rem, 43vw, 11rem); }
+  .hero-archive-copy .back-link { margin-bottom: .55rem; }
+  .hero-archive-copy .page-title { font-size: clamp(2.38rem, 9vw, 3.5rem); }
+  .hero-archive-copy .page-summary { margin-top: .55rem; }
+}
+
+

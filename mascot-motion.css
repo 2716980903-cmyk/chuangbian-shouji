@@ -1,0 +1,33 @@
+/* The original illustration stays available if the animated scene cannot initialize. */
+.mascot-actor {
+  position: absolute;
+  left: 53%;
+  top: 48%;
+  width: 52%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#mascot-scene[data-animated="true"] .mascot-actor { opacity: 0; }
+
+.mascot-animation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#mascot-scene > :is(.mascot-reading, .mascot-campus) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f5eee6;
+  pointer-events: none;
+}
+
+.mascot-breath:not(.is-playing), .mascot-campus-idle:not(.is-playing) { opacity: 0; }
+
