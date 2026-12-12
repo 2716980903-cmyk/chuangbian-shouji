@@ -1,0 +1,226 @@
+/* The control follows local time until the reader previews a different scene. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(.5rem, 1.3vw, 1.25rem);
+}
+.light-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48rem;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 0 .55rem;
+  border-radius: .6rem;
+  color: var(--body);
+  font-size: .88rem;
+  white-space: nowrap;
+}
+.light-picker:hover { background: #879a9220; }
+.light-picker:focus-within { outline: 2px solid currentColor; outline-offset: 1px; }
+.light-picker::after {
+  content: "";
+  width: .44rem;
+  height: .44rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+.light-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+#hero-title:focus, #hero-archive-title:focus { outline: none; }
+.light-icon {
+  width: 1.22rem;
+  height: 1.22rem;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ecb958 0 33%, transparent 36% 50%, #d29542 53%);
+  mask-image: radial-gradient(circle, black 45%, transparent 47%),
+    repeating-conic-gradient(black 0 12deg, transparent 12deg 45deg);
+}
+:is([data-light="morning"], [data-light="sunset"]) .light-icon {
+  background: radial-gradient(circle at 50% 65%, var(--sun) 0 38%, transparent 40%),
+    linear-gradient(transparent 61%, currentColor 61% 69%, transparent 69%);
+  mask-image: linear-gradient(black 69%, transparent 69%);
+}
+[data-light="night"] .light-icon {
+  background: #ffdb96;
+  mask-image: radial-gradient(circle at 76% 25%, transparent 0 49%, black 51%);
+}
+@media (max-width: 710px) {
+  .header-actions { grid-row: 1; grid-column: 2; }
+  .light-picker { padding-inline: .25rem; }
+}
+@media (max-width: 370px) {
+  #light-name { display: none; }
+  .header-actions { gap: .25rem; }
+}
+
+/* The painted window and the paper around it share the same light. */
+:root[data-light="morning"] {
+  --paper: #eff6ef;
+  --ink: #233f3e;
+  --body: #435d56;
+  --sun: #eca961;
+  --scene-opacity: .81;
+  --wash: #ffe7c8;
+}
+:root[data-light="sunset"] {
+  --paper: #fff0df;
+  --ink: #54302c;
+  --body: #684938;
+  --muted: #725545;
+  --line: #e2cab3;
+  --sun: #df6740;
+  --scene-opacity: .85;
+  --window-opacity: .12;
+  --wash: #f7be92;
+}
+:root[data-light="night"] {
+  color-scheme: dark;
+  --paper: #172238;
+  --ink: #fff1d8;
+  --body: #e0e4ef;
+  --muted: #b7c7dc;
+  --line: #394761;
+  --scene-opacity: .98;
+  --window-opacity: 0;
+  --wash: #39436a;
+}
+:root:not([data-light="day"]) body:has(#main-content[data-layout="home"]) {
+  background: radial-gradient(ellipse 68rem 40rem at 76% 8%, var(--wash), transparent 85%);
+}
+:root:not([data-light="day"]) .site-header {
+  background: var(--paper);
+  border-color: var(--line);
+}
+:root:not([data-light="day"]) .site-footer { border-color: var(--line); }
+[data-light="sunset"] .site-nav a { color: #71453a; }
+[data-light="sunset"] .site-nav a[aria-current="page"]::after { background: #a55031; }
+[data-light="sunset"] .button-solid { background: #86452f; }
+[data-light="sunset"] .button-solid:hover { background: #6c3523; }
+[data-light="sunset"] :is(.button-outline, .write-button) {
+  background: #fff7ea;
+  border-color: #d6b598;
+  color: #673e32;
+}
+
+/* Keep the paper cards legible beside the night sky. */
+[data-light="night"] .featured {
+  color-scheme: light;
+  --ink: #22372b;
+  color: var(--ink);
+  filter: brightness(.88) sepia(.06);
+}
+[data-light="night"] .brand-window {
+  border-color: #a5aeca;
+  background-color: #41506f;
+  box-shadow: 0 0 12px #f9d4882e;
+}
+[data-light="night"] .site-nav a { color: #d3ddee; }
+[data-light="night"] .site-nav a:is(:hover, [aria-current="page"]) { color: #ffda9e; }
+[data-light="night"] .site-nav a[aria-current="page"]::after { background: #f2c085; }
+[data-light="night"] .button-solid {
+  background: #f3cc94;
+  color: #30283a;
+}
+[data-light="night"] .button-solid:hover { background: #ffe0af; }
+[data-light="night"] :is(.button-outline, .write-button, .editor-button, .entry-actions button) {
+  color: #f6e5c9;
+  border-color: #66708a;
+  background: #293750;
+}
+[data-light="night"] :is(.button-outline, .write-button, .editor-button, .entry-actions button):hover { background: #384963; }
+[data-light="night"] :is(.editor-dialog, .thesis-note, .editor-portable, .editor-close) {
+  background: #202f47;
+  border-color: #485c79;
+}
+[data-light="night"] .editor-field :is(input, select, textarea) {
+  background: #172238;
+  border-color: #516481;
+}
+[data-light="night"] .editor-field ::placeholder { color: #a7b8ce; }
+[data-light="night"] .editor-button.editor-button-primary { color: #202f47; background: #ffda9e; }
+[data-light="night"] .editor-button.editor-button-primary:hover { color: #202f47; background: #ffe6bc; }
+[data-light="night"] .editor-button-danger { color: #ffb5a8; }
+[data-light="night"] :is(.editor-archive, .thesis-note a) { color: #ffda9e; }
+[data-light="night"] :is(.journal-meta, .journal-date, .journal-meta .sample-label) { color: #becfe5; }
+[data-light="night"] :is(.article-body, .page-summary, .filter-button, .empty-state) { color: #e0e4ef; }
+[data-light="night"] :is(.back-link, .hero-archive-copy .feature-link, .page-kicker) {
+  color: #ffda9e;
+  text-decoration-color: #bda587;
+}
+[data-light="night"] .filter-button:is(:hover, [aria-pressed="true"]) {
+  background: #344763;
+  border-color: #596b87;
+  color: #ffdeaa;
+}
+[data-light="night"] :focus-visible { outline-color: #eeba76; }
+[data-light="night"] .feature-copy .feature-link:focus-visible { outline-color: #395e50; }
+[data-light="night"] body:has(#main-content[data-layout="archive"])::before,
+[data-light="night"] body:has(#main-content[data-layout="plain"])::before { opacity: .12; }
+[data-light="night"] #main-content[data-layout] #content-view { text-shadow: none; }
+[data-light="night"] #journal-hero .hero-archive-copy.hero-copy::before { background: none; }
+:root[data-light="night"] body { --body: #e0e4ef; --muted: #b7c7dc; }
+
+@media (min-width: 711px) and (max-width: 1100px) {
+  #main-content[data-layout="home"] .window-scene {
+    max-width: 70%;
+    mask-image: linear-gradient(to right, transparent, #0003 15%, black 32%, black 92%, transparent),
+      linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  }
+}
+@media (min-width: 711px) and (max-width: 780px) {
+  #main-content[data-layout="home"] .window-scene {
+    inset-block: auto;
+    align-self: center;
+    width: 70%;
+    max-height: 100%;
+  }
+}
+
+/* A soft moving patch of shade by day and a few glints over the glass at night. */
+@media (prefers-reduced-motion: no-preference) {
+  .window-scene::before, .window-scene::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+  }
+  .window-scene::before {
+    background:
+      radial-gradient(ellipse 42% 18% at 24% 50%, #fff2b84d, transparent),
+      radial-gradient(ellipse 24% 10% at 27% 70%, #93664438, transparent),
+      radial-gradient(ellipse 22% 14% at 11% 85%, #fff4bc55, transparent);
+    animation: window-shade 9s ease-in-out infinite alternate;
+  }
+  [data-light="night"] .window-scene::before {
+    background: radial-gradient(ellipse 18% 24% at 25% 48%, #ffbc54a6, transparent);
+    mix-blend-mode: screen;
+    animation: warm-lamp 6s ease-in-out infinite alternate;
+  }
+  [data-light="night"] .window-scene::after {
+    background:
+      radial-gradient(circle at 15.2% 12.2%, #fff 0 1px, #bfd3ff7a 1.6px, transparent 5px),
+      radial-gradient(circle at 34.9% 22.8%, #fff 0 1px, #98c1ff87 1.6px, transparent 4px),
+      radial-gradient(circle at 21.3% 19.2%, #fff 0 .8px, transparent 3px);
+    animation: star-glints 4.5s ease-in-out infinite alternate;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .7s; }
+}
+@keyframes window-shade {
+  from { opacity: .22; transform: translate(-3%, -1%); }
+  to { opacity: .8; transform: translate(4%, 2%); }
+}
+@keyframes warm-lamp { from { opacity: .13; } to { opacity: .35; } }
+@keyframes star-glints { 0%, 25% { opacity: .08; } 70% { opacity: .9; } 100% { opacity: .36; } }

@@ -6,9 +6,11 @@
   <meta name="theme-color" content="#f8f6ee">
   <meta name="description" content="记录学业、工作与论文，也收藏日记、读书笔记和生活里的想法。">
   <title>窗边手记</title>
+  <script src="daylight.js?v=1"></script>
   <link rel="stylesheet" href="styles.css?v=paper-1">
   <link rel="stylesheet" href="mascot-motion.css">
-  <link rel="stylesheet" href="mascot-layout.css?v=paper-1">
+  <link rel="stylesheet" href="mascot-layout.css?v=light-1">
+  <link rel="stylesheet" href="daylight.css?v=1">
   <script defer src="entries.js"></script>
   <script defer src="app.js"></script>
   <script defer src="editor.js"></script>
@@ -29,12 +31,26 @@
         <a href="#work" data-nav="work">工作与学业</a>
         <a href="#life" data-nav="life">生活</a>
       </nav>
-      <button class="write-button" type="button" id="write-entry"><span aria-hidden="true">＋</span> 写一篇</button>
+      <div class="header-actions">
+        <label class="light-picker" hidden>
+          <span class="light-icon" aria-hidden="true"></span>
+          <span id="light-name" aria-hidden="true"></span>
+          <select id="light-mode" aria-label="切换窗边光线" autocomplete="off">
+            <option value="auto">跟随时间</option>
+            <option value="morning">清晨</option>
+            <option value="day">白天</option>
+            <option value="sunset">傍晚</option>
+            <option value="night">深夜</option>
+          </select>
+        </label>
+        <button class="write-button" type="button" id="write-entry"><span aria-hidden="true">＋</span> 写一篇</button>
+      </div>
     </div>
   </header>
 
   <main class="container" id="main-content" data-layout="home" tabindex="-1">
     <section class="hero" id="journal-hero" aria-labelledby="hero-title">
+      <div class="window-scene" aria-hidden="true"></div>
       <div class="hero-copy" id="hero-home-copy">
         <h1 id="hero-title">窗边手记</h1>
         <p>记录学业、工作与论文的进展。<br class="hero-break">也写读过的书，和生活里值得记下的片刻。</p>

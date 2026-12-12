@@ -8,8 +8,9 @@
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
 }
 
-#main-content[data-layout="home"] #journal-hero::before {
-  content: "";
+.window-scene { display: none; }
+#main-content[data-layout="home"] .window-scene {
+  display: block;
   position: absolute;
   z-index: -1;
   inset: 0 0 0 auto;
@@ -17,8 +18,8 @@
   max-width: 82%;
   aspect-ratio: 1402 / 1122;
   pointer-events: none;
-  background: url("assets/home-journal.webp") center / contain no-repeat;
-  opacity: .68;
+  background: var(--home-art, url("assets/home-journal.webp")) center / contain no-repeat;
+  opacity: var(--scene-opacity, .68);
   mask-image: linear-gradient(to right, transparent, black 22%, black 92%, transparent),
     linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
   mask-composite: intersect;
@@ -35,8 +36,8 @@
     inset: 0 auto 0 0;
     width: 48%;
     pointer-events: none;
-    background: url("assets/home-journal.webp") left center / 225% auto no-repeat;
-    opacity: .16;
+    background: var(--home-art, url("assets/home-journal.webp")) left center / 225% auto no-repeat;
+    opacity: var(--window-opacity, .16);
     mask-image: radial-gradient(ellipse closest-side, black 25%, transparent);
   }
 }
@@ -48,14 +49,14 @@
     gap: .35rem;
     padding-block: 1.65rem .8rem;
   }
-  #main-content[data-layout="home"] #journal-hero::before {
+  #main-content[data-layout="home"] .window-scene {
     position: relative;
     grid-row: 2;
     width: 100%;
     max-width: none;
     aspect-ratio: 5 / 4;
     background-position: center;
-    opacity: .63;
+    opacity: var(--scene-opacity, .63);
     mask-image: linear-gradient(to bottom, transparent, black 7%, black 95%, transparent),
       linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   }
