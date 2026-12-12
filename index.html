@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f8f6ee">
   <meta name="description" content="记录学业、工作与论文，也收藏日记、读书笔记和生活里的想法。">
   <title>窗边手记</title>
-  <script src="daylight.js?v=1"></script>
+  <script src="daylight.js?v=2"></script>
   <link rel="stylesheet" href="styles.css?v=paper-1">
   <link rel="stylesheet" href="mascot-motion.css">
-  <link rel="stylesheet" href="mascot-layout.css?v=light-1">
-  <link rel="stylesheet" href="daylight.css?v=1">
+  <link rel="stylesheet" href="mascot-layout.css?v=light-2">
+  <link rel="stylesheet" href="daylight.css?v=2">
   <script defer src="entries.js"></script>
   <script defer src="app.js"></script>
   <script defer src="editor.js"></script>
@@ -58,6 +58,14 @@
           <a href="#work" class="button button-solid">工作与学业</a>
           <a href="#life" class="button button-outline">生活手记</a>
         </div>
+        <button type="button" id="turn-page" hidden aria-describedby="book-page">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.55" aria-hidden="true">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-2-1-4-.8M12 6v14"/>
+            <path d="M12 17c1-2 3-3.5 6-4V2q-4 1-6 4"/>
+          </svg>
+          翻一页
+        </button>
+        <span role="status" id="book-page"></span>
       </div>
       <div class="hero-copy hero-archive-copy" id="hero-archive-copy" hidden></div>
       <div class="hero-art">

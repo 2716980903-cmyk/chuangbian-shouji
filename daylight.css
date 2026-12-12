@@ -66,6 +66,38 @@
   .header-actions { gap: .25rem; }
 }
 
+/* Anchor the page tab to the desk without placing it inside the masked artwork. */
+#main-content[data-layout="home"] #journal-hero { margin-bottom: 1.65rem; }
+#turn-page {
+  position: absolute;
+  right: 0;
+  bottom: -1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 44px;
+  padding: .42rem .95rem;
+  color: var(--ink);
+  font-size: .9rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 3px 10px #44271612;
+}
+#turn-page:is(:hover, :focus-visible) { border-color: currentColor; }
+#book-page {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 710px) {
+  #turn-page { bottom: -1.25rem; padding-inline: .75rem; }
+}
+
 /* The painted window and the paper around it share the same light. */
 :root[data-light="morning"] {
   --paper: #eff6ef;

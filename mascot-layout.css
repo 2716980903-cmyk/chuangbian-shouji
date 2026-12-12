@@ -18,7 +18,7 @@
   max-width: 82%;
   aspect-ratio: 1402 / 1122;
   pointer-events: none;
-  background: var(--home-art, url("assets/home-journal.webp")) center / contain no-repeat;
+  background: var(--home-art, url("assets/journal-circuit.webp")) center / contain no-repeat;
   opacity: var(--scene-opacity, .68);
   mask-image: linear-gradient(to right, transparent, black 22%, black 92%, transparent),
     linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
@@ -36,7 +36,7 @@
     inset: 0 auto 0 0;
     width: 48%;
     pointer-events: none;
-    background: var(--home-art, url("assets/home-journal.webp")) left center / 225% auto no-repeat;
+    background: var(--home-art, url("assets/journal-circuit.webp")) left center / 225% auto no-repeat;
     opacity: var(--window-opacity, .16);
     mask-image: radial-gradient(ellipse closest-side, black 25%, transparent);
   }
