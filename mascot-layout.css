@@ -4,7 +4,7 @@
 #main-content[data-layout="home"] #journal-hero {
   position: relative;
   isolation: isolate;
-  min-height: clamp(27rem, 45vw, 36rem);
+  min-height: clamp(25rem, min(45vw, 56vh), 36rem);
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
 }
 
@@ -18,7 +18,7 @@
   aspect-ratio: 1402 / 1122;
   pointer-events: none;
   background: url("assets/home-journal.webp") center / contain no-repeat;
-  opacity: .43;
+  opacity: .68;
   mask-image: linear-gradient(to right, transparent, black 22%, black 92%, transparent),
     linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
   mask-composite: intersect;
@@ -35,7 +35,7 @@
     inset: 0 auto 0 0;
     width: 48%;
     pointer-events: none;
-    background: url("assets/home-journal.webp") left center / auto 180% no-repeat;
+    background: url("assets/home-journal.webp") left center / 225% auto no-repeat;
     opacity: .16;
     mask-image: radial-gradient(ellipse closest-side, black 25%, transparent);
   }
@@ -55,7 +55,7 @@
     max-width: none;
     aspect-ratio: 5 / 4;
     background-position: center;
-    opacity: .39;
+    opacity: .63;
     mask-image: linear-gradient(to bottom, transparent, black 7%, black 95%, transparent),
       linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   }

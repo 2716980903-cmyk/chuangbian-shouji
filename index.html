@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f8f6ee">
   <meta name="description" content="记录学业、工作与论文，也收藏日记、读书笔记和生活里的想法。">
   <title>窗边手记</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=paper-1">
   <link rel="stylesheet" href="mascot-motion.css">
-  <link rel="stylesheet" href="mascot-layout.css">
+  <link rel="stylesheet" href="mascot-layout.css?v=paper-1">
   <script defer src="entries.js"></script>
   <script defer src="app.js"></script>
   <script defer src="editor.js"></script>
@@ -55,8 +55,21 @@
     <div id="home-view">
 
       <section class="featured" aria-label="论文与阅读">
-        <article id="feature-work" class="feature-card feature-work"></article>
-        <article id="feature-life" class="feature-card feature-life"></article>
+        <article class="feature-card feature-work">
+          <div id="feature-work" class="feature-copy"></div>
+          <div class="pencil-sketch" aria-hidden="true">
+            <img src="assets/fatfish-pencil.webp" width="530" height="470" alt="">
+            <svg class="pencil-wave" viewBox="0 0 150 22" fill="none">
+              <path d="M149 10 Q137 -7 125 10 T101 10 Q89 -4 77 10 T53 10 Q41 0 29 10 T5 10 L2 10"
+                    pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+        <article class="feature-card feature-life">
+          <div id="feature-life" class="feature-copy"></div>
+          <img class="pressed-flowers" src="assets/pressed-flowers.webp" width="488" height="445" alt="">
+          <span class="whale-bookmark" aria-hidden="true"></span>
+        </article>
       </section>
 
       <section class="home-updates" aria-labelledby="updates-title">
