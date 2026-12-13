@@ -10,6 +10,7 @@ https://github.com/A8Chann/dsh-pet-live2d/tree/b313f4a200331101df4aaadcd6f14f5e6
 歪头眨眼、双手比耶动作和三种表情。吹泡泡改为单次播放。网络版将贴图
 另存为 WebP，并将用到的模型数据打包，供浏览器和 U 盘在本地加载。
 静态贴纸 poses.webp 包含从同一模型渲染的八个姿态，供省流量及减少动态效果模式使用。
+「俏皮」版在网页渲染时以 51% 幅度调整眉眼、嘴角和腮红，同步更新了八个静态姿态。
 原模型和改编的美术素材按 CC BY-NC-SA 4.0 共享，仅限非商业用途。
 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
 

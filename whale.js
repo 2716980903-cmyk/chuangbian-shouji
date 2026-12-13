@@ -54,7 +54,7 @@
     if (!poseSheet) {
       poseSheet = new Image();
       poseSheet.onload = () => { if (useStill() || !live) active.append(still); };
-      poseSheet.src = new URL('poses.webp', artRoot).href;
+      poseSheet.src = new URL('poses.webp?v=c51', artRoot).href;
     }
     still.style.backgroundPosition = (index % 4 * 100/3) + '% ' + (index > 3 ? 100 : 0) + '%';
     if (poseSheet.naturalWidth && still.parentElement !== active) active.append(still);
@@ -106,6 +106,99 @@
     };
   }
 
+  // Selected in the side-by-side preview: C · 俏皮 at 51%.
+  // The last blend runs after physics. A blink can still close the eyes fully.
+  function installPlayfulFace(parent, indices) {
+    const amount = .51;
+    const core = parent.coreModel;
+    const {parameters, drawables} = core._model;
+    const {values, minimumValues, maximumValues} = parameters;
+    const read = key => values[indices[key]];
+    const before = new Float32Array(values.length);
+    function add(key, delta) {
+      const i = indices[key];
+      values[i] = Math.max(minimumValues[i], Math.min(maximumValues[i], values[i] + delta));
+    }
+
+    const group = names => new Set(names.map(id => drawables.ids.indexOf(id)).filter(i => i >= 0));
+    const eyes = group(['TY_eye_L', 'TY_eye_R']);
+    const lashes = group(['eyebrow_l', 'eyebrow_r', 'eyebrow_l3', 'eyebrow_r2',
+      ...drawables.ids.filter(id => /^(?:bk_)?eye_[lr]_u/.test(id))]);
+    const cheeks = group(['blusher_r2', 'blusher_l2']);
+    const nose = group(['nose_1', 'nose_2']);
+    const mouth = group(['mouth_u1', 'mouth_u2', 'mouth_d1', 'mouth_d2', 'tongue', 'oral_cavity']);
+    const cavity = drawables.ids.indexOf('oral_cavity');
+    const multiply = core.getMultiplyColor.bind(core);
+    const screen = core.getScreenColor.bind(core);
+    const opacity = core.getDrawableOpacity.bind(core);
+    function tint(c, r, g, b) {
+      c.r += (r - c.r) * amount;
+      c.g += (g - c.g) * amount;
+      c.b += (b - c.b) * amount;
+      return c;
+    }
+    core.getMultiplyColor = i => {
+      const color = multiply(i);
+      return eyes.has(i) ? tint(color, .925, .74, 1) : color;
+    };
+    core.getScreenColor = i => {
+      const color = screen(i);
+      if (eyes.has(i)) return tint(color, .046, .023, .075);
+      return lashes.has(i) ? tint(color, .053, .022, .053) : color;
+    };
+    core.getDrawableOpacity = i => opacity(i) * (1 - amount * (cheeks.has(i) ? .19 : nose.has(i) ? .3 : 0));
+
+    // Move the six mouth meshes together around the animated mouth center.
+    // Never change the shared source vertices used by the rest of the model.
+    const vertices = core.getDrawableVertices.bind(core);
+    const scratch = new Map();
+    let lipScale = 1, centerX, centerY;
+    core.getDrawableVertices = i => {
+      const v = vertices(i);
+      if (lipScale === 1 || !mouth.has(i) || cavity < 0) return v;
+      if (centerX === undefined) {
+        const inner = vertices(cavity);
+        let x = 0, y = 0;
+        for (let j=0; j<inner.length; j+=2) { x += inner[j]; y += inner[j+1]; }
+        centerX = x * 2 / inner.length;
+        centerY = y * 2 / inner.length;
+      }
+      if (!scratch.has(i)) scratch.set(i, new Float32Array(v.length));
+      const result = scratch.get(i);
+      for (let j=0; j<v.length; j+=2) {
+        result[j] = centerX + (v[j] - centerX) * lipScale;
+        result[j+1] = centerY + (v[j+1] - centerY) * (.55 + .45 * lipScale);
+      }
+      return result;
+    };
+
+    parent.on('beforeModelUpdate', function playfulExpression() {
+      before.set(values);
+      const acting = Math.min(1, Math.max(read('phone7'), read('love'), read('chuipaopao'), read('chuipaopao3')));
+      const rest = 1 - acting;
+      add('ParamEyeLOpen', read('ParamEyeLOpen') * (.825 - 1) * (1 - .7 * acting));
+      add('ParamEyeROpen', read('ParamEyeROpen') * (.988 - 1) * (1 - .7 * acting));
+      add('ParamBrowLY', .28 * (.75 + .25 * rest));
+      add('ParamBrowRY', -.38 * (.75 + .25 * rest));
+      add('ParamBrowLAngle', .24 * (.72 + .28 * rest));
+      add('ParamBrowRAngle', -.33 * (.72 + .28 * rest));
+      const open = Math.min(read('ParamEyeLOpen'), read('ParamEyeROpen'));
+      add('Param3', 12 * open);
+      add('Param6', -17 * open);
+      add('Param7', 6 * open);
+      add('ParamEyeBallY', .076 * open);
+      add('Paramhh2', .095 * rest);
+      // Leave the original mouth in control for gestures and chewing gum.
+      const relaxed = Math.min(1, Math.max(0, (1 - read('ParamMouthForm')) / .68));
+      add('ParamMouthForm', (.92 - .32) * relaxed * rest);
+      add('ParamMouthOpenY', .186 * rest * (1 - read('ParamMouthOpenY')));
+      add('ParamBrowRForm2', .8 * rest);
+      centerX = undefined;
+      lipScale = 1 + ((.94 - 1) * rest) * amount;
+      for (let i=0; i<values.length; i++) values[i] = before[i] + amount * (values[i] - before[i]);
+    });
+  }
+
   async function mount() {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
@@ -145,6 +238,7 @@
     });
     // The v5 compatibility layer clears per-frame change bits before the mask pass.
     parent.coreModel.getDrawableDynamicFlagVertexPositionsDidChange = id => id >= 0 && id < source.drawables.count;
+    installPlayfulFace(parent, indices);
     model.anchor.set(.5,.5);
     model.scale.set(size / source.canvasinfo.CanvasWidth);
     model.position.set(size * .449, size * .519);

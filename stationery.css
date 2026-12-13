@@ -114,10 +114,10 @@
   height: 100%;
   position: absolute;
   inset: 0;
-  filter: saturate(.88) sepia(.1) drop-shadow(0 2px 0 #fffdf6) drop-shadow(1.5px 0 0 #fffdf6)
+  filter: saturate(.91) sepia(.05) drop-shadow(0 2px 0 #fffdf6) drop-shadow(1.5px 0 0 #fffdf6)
           drop-shadow(-1.5px -1px 0 #fffdf6) drop-shadow(0 3px 2px #332d4b30);
 }
-.whale-pose { background: url("assets/whale/poses.webp") 0 0 / 400% 200% no-repeat; }
+.whale-pose { background: url("assets/whale/poses.webp?v=c51") 0 0 / 400% 200% no-repeat; }
 .pet-target:has(canvas, .whale-pose) :is(.pencil-sketch, .sketch-placeholder) { visibility: hidden; }
 .pet-caption {
   position: absolute;
