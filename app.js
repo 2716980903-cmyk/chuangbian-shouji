@@ -33,6 +33,7 @@
   const homeStream = document.querySelector('#home-stream');
   const siteTitle = document.title;
   const filters = { home: 'all', work: 'all', life: 'all' };
+  const paper = window.JournalPaper;
   let entries = normalizeEntries(window.JOURNAL_ENTRIES);
 
   function normalizeEntries(records) {
@@ -142,6 +143,7 @@
       if (summary) copy.append(element('p', 'journal-summary', summary));
 
       item.append(date, copy);
+      if (paper) item.append(paper.stampButton(entry));
       return item;
     }));
   }
@@ -158,10 +160,20 @@
     container.replaceChildren(kicker, title, summary, action);
   }
 
-  function renderHomeRows() {
+  function homeSelection() {
     const selected = filters.home;
-    const matches = entries.filter((entry) => selected === 'all' || categoryFor(entry).group === selected);
-    renderRows(homeStream, matches.slice(0, 8), '这个栏目还没有更新。');
+    if (selected === 'stamps') return entries.filter(entry => paper.marked(entry.id));
+    return entries.filter((entry) => selected === 'all' || categoryFor(entry).group === selected);
+  }
+
+  function renderHomeRows() {
+    const matches = homeSelection();
+    const collecting = filters.home === 'stamps';
+    renderRows(homeStream, collecting ? matches : matches.slice(0, 8), collecting
+      ? '点一下手记旁的贴纸，选一枚喜欢的，就能在这里找到它。'
+      : '这个栏目还没有更新。');
+    const shuffle = document.getElementById('lucky-read');
+    if (shuffle) shuffle.disabled = !matches.length;
   }
 
   function renderHome() {
@@ -210,6 +222,7 @@
   function renderArchive(group) {
     const { title, summary } = archives[group];
     const page = createPage({ title, summary, backText: '返回首页', backLocation: '#home' });
+    paper?.decorateArchive(page, group);
 
     if (group === 'work') {
       const thesis = element('aside', 'thesis-note');
@@ -252,6 +265,7 @@
       backText: '返回工作与学业',
       backLocation: '#work'
     });
+    paper?.decorateArchive(page, 'project');
 
     const note = element('aside', 'thesis-note');
     if (current) {
@@ -312,6 +326,11 @@
 
     const date = element('time', 'journal-date', entry.date);
     date.dateTime = entry.date;
+    if (paper) {
+      const header = page.querySelector('.page-header');
+      header.classList.add('entry-with-stamp');
+      header.append(paper.stampButton(entry));
+    }
     page.querySelector('.page-header').append(date);
     page.append(renderBody(entry.body || entry.summary));
 
@@ -442,9 +461,11 @@
   selectFilters(homeFilters, [
     { key: 'all', label: '全部' },
     { key: 'work', label: '工作与学业' },
-    { key: 'life', label: '生活' }
+    { key: 'life', label: '生活' },
+    ...(paper ? [{ key: 'stamps', label: '贴纸夹' }] : [])
   ], 'home', renderHomeRows);
 
+  paper?.enableShuffle(document.getElementById('lucky-read'), homeSelection);
   homeStream.setAttribute('aria-live', 'polite');
   document.querySelector('.skip-link')?.addEventListener('click', (event) => {
     event.preventDefault();

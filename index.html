@@ -6,17 +6,23 @@
   <meta name="theme-color" content="#f8f6ee">
   <meta name="description" content="记录学业、工作与论文，也收藏日记、读书笔记和生活里的想法。">
   <title>窗边手记</title>
+  <link rel="icon" type="image/svg+xml" href="assets/window.svg">
   <script src="daylight.js?v=2"></script>
   <link rel="stylesheet" href="styles.css?v=paper-1">
   <link rel="stylesheet" href="mascot-motion.css">
   <link rel="stylesheet" href="mascot-layout.css?v=light-2">
   <link rel="stylesheet" href="daylight.css?v=2">
+  <link rel="stylesheet" href="stationery.css?v=1">
   <script defer src="entries.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="stationery.js?v=1"></script>
+  <script defer src="chime.js?v=1"></script>
+  <script defer src="app.js?v=stationery-1"></script>
   <script defer src="editor.js"></script>
   <script defer src="mascot-rig.js"></script>
   <script defer src="mascot-desk.js"></script>
   <script defer src="mascot.js"></script>
+  <script defer src="whale.js?v=1"></script>
+  <script defer src="sketchbook.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
@@ -50,9 +56,66 @@
 
   <main class="container" id="main-content" data-layout="home" tabindex="-1">
     <section class="hero" id="journal-hero" aria-labelledby="hero-title">
-      <div class="window-scene" aria-hidden="true"></div>
+      <div class="window-scene">
+        <span class="window-air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button id="window-bell" type="button" aria-label="轻敲玻璃风铃，会发出一声轻响" title="轻敲风铃 ♪">
+          <svg viewBox="0 0 86 202" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <defs>
+              <linearGradient id="sea-glass" x1="0" x2="1" y1=".2" y2=".8">
+                <stop stop-color="#f6ffff" stop-opacity=".97"/>
+                <stop offset=".38" stop-color="#c2ecf6" stop-opacity=".7"/>
+                <stop offset=".7" stop-color="#93c4e3" stop-opacity=".47"/>
+                <stop offset="1" stop-color="#5983ae" stop-opacity=".87"/>
+              </linearGradient>
+              <linearGradient id="washi" x1=".1" x2=".8" y1="0" y2="1">
+                <stop stop-color="#edf7f4"/>
+                <stop offset=".49" stop-color="#8ac3de"/>
+                <stop offset="1" stop-color="#48629a"/>
+              </linearGradient>
+            </defs>
+            <g class="chime-glass">
+              <path d="M42-2q2 22 1 37" stroke="#876043" stroke-width="2"/>
+              <circle cx="43" cy="32" r="5.4" fill="#ffda8e" stroke="#9a6338" stroke-width="1.6"/>
+              <circle cx="41.5" cy="30.5" r="2" fill="#fffbe6"/>
+              <path d="M31 89C0 79 9 36 42 35c35-1 44 44 13 54" fill="url(#sea-glass)" stroke="#487293" stroke-width="2"/>
+              <path d="M21 57q4-12 17-15" stroke="#fffcf5" stroke-width="4"/>
+              <path d="M63 49q11 13 1 25" stroke="#f4fdff" stroke-width="1.9"/>
+              <path d="M15 71q9-5 22 1t32-1q-6 18-26 18T15 71" fill="#4591c1" fill-opacity=".68"/>
+              <path d="M15 71q9-5 22 1t32-1" stroke="#eafaff" stroke-width="2"/>
+              <path d="M25 69c-1-12 10-15 17-9 6 5 10 4 11-1-4-1-5-5-5-8q5 1 7 6 3-4 8-4-1 6-7 8-4 15-22 12-6-1-9-4Z" fill="#446b9b" stroke="#395481"/>
+              <path d="M26 68q8 0 11 3t10 0q-6 4-13 2-7-1-8-5" fill="#fffff7"/>
+              <circle cx="33" cy="64" r="1.35" fill="#1c3351"/>
+              <path d="M23 77q17 5 32 0M30 54l-3-3m7 2 2-5" stroke="#f8ffff" stroke-width="1.8"/>
+              <ellipse cx="43" cy="88" rx="15.5" ry="4" fill="#527697" stroke="#fff6d6" stroke-width="1.6"/>
+              <g class="chime-note">
+                <path d="M43 87v42" stroke="#9d6b43" stroke-width="2"/>
+                <circle cx="43" cy="96" r="5" fill="#ffcb75" stroke="#a57237" stroke-width="1.6"/>
+                <path d="m31 117 24 1q-6 40 1 78l-24-1q-6-29-1-78Z" fill="url(#washi)" stroke="#51709d" stroke-width="1.65"/>
+                <path d="m34 119q-5 41 1 73" stroke="#ffffff95" stroke-width="2"/>
+                <path d="m43 145 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe19a" stroke="#fff5cb" stroke-width=".9"/>
+                <path d="M33 183q4-5 11-1t10-2m-19 7q6-4 11-1t8-1" stroke="#fffbe2" stroke-width="1.35"/>
+                <circle cx="43" cy="123" r="2.4" fill="#40577a"/>
+                <path d="M43 107v16" stroke="#b38046" stroke-width="1.8"/>
+                <circle cx="39" cy="169" r="1.85" fill="#fffcee"/>
+                <circle cx="47" cy="137" r="1.85" fill="#fffcee"/>
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
       <div class="hero-copy" id="hero-home-copy">
-        <h1 id="hero-title">窗边手记</h1>
+        <div class="title-and-whale">
+          <h1 id="hero-title">窗边手记</h1>
+          <button type="button" class="sketch-invite" data-sketch-open aria-haspopup="dialog" aria-label="和大肥鱼一起画画，打开涂鸦本">
+            <svg class="whale-trail" viewBox="0 0 128 88" fill="none" aria-hidden="true">
+              <path d="M4 73c22 18 43-5 28-10S23 82 57 71q21-6 32-30" stroke="currentColor" stroke-dasharray="3 5" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M28 16q0 9 7 10-7 1-7 10-1-9-8-10 7-1 8-10m78 33q0 7 6 8-6 0-6 8-1-8-6-8 5-1 6-8" fill="currentColor"/>
+              <circle cx="41" cy="7" r="3.6" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span class="decal" data-stamp="whale" aria-hidden="true"></span>
+            <span class="invite-label">一起画画</span>
+          </button>
+        </div>
         <p>记录学业、工作与论文的进展。<br class="hero-break">也写读过的书，和生活里值得记下的片刻。</p>
         <div class="hero-links">
           <a href="#work" class="button button-solid">工作与学业</a>
@@ -81,12 +144,17 @@
       <section class="featured" aria-label="论文与阅读">
         <article class="feature-card feature-work">
           <div id="feature-work" class="feature-copy"></div>
-          <div class="pencil-sketch" aria-hidden="true">
-            <img src="assets/fatfish-pencil.webp" width="530" height="470" alt="">
-            <svg class="pencil-wave" viewBox="0 0 150 22" fill="none">
-              <path d="M149 10 Q137 -7 125 10 T101 10 Q89 -4 77 10 T53 10 Q41 0 29 10 T5 10 L2 10"
-                    pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-            </svg>
+          <div class="paper-pet">
+            <button class="pet-target" id="home-pet" type="button" aria-label="摸摸大肥鱼" title="摸摸头，或戳戳尾巴">
+              <span class="pencil-sketch" aria-hidden="true">
+                <img src="assets/fatfish-pencil.webp" width="530" height="470" alt="">
+                <svg class="pencil-wave" viewBox="0 0 150 22" fill="none">
+                  <path d="M149 10 Q137 -7 125 10 T101 10 Q89 -4 77 10 T53 10 Q41 0 29 10 T5 10 L2 10"
+                        pathLength="1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <span class="pet-caption" role="status" hidden></span>
           </div>
         </article>
         <article class="feature-card feature-life">
@@ -98,7 +166,12 @@
 
       <section class="home-updates" aria-labelledby="updates-title">
         <div class="section-heading">
-          <h2 id="updates-title">最近更新</h2>
+          <div class="updates-caption">
+            <h2 id="updates-title">最近更新</h2>
+            <button class="lucky-read" id="lucky-read" type="button" title="随机读一篇手记">
+              <span class="decal" data-stamp="crane" aria-hidden="true"></span>随手翻翻
+            </button>
+          </div>
           <div id="home-filters" class="home-filters"></div>
         </div>
         <div id="home-stream" class="journal-list"></div>
@@ -112,8 +185,87 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="#home"><span class="brand-window" aria-hidden="true"></span><span>窗边手记</span></a>
-      <span>工作与学业 · 生活</span>
+      <div class="paper-links">
+        <button type="button" data-sketch-open aria-haspopup="dialog">大肥鱼的涂鸦本</button>
+        <button type="button" id="art-info" aria-haspopup="dialog">模型与署名</button>
+      </div>
     </div>
   </footer>
+
+  <dialog id="stamp-book" class="paper-dialog" aria-labelledby="stamp-heading">
+    <div class="paper-dialog-title">
+      <h2 id="stamp-heading">贴纸簿</h2>
+      <button type="button" class="paper-close" aria-label="关闭贴纸簿" data-paper-close>×</button>
+    </div>
+    <p class="paper-explain">挑一枚贴上，这篇手记就会收入「贴纸夹」。</p>
+    <div class="stamp-grid" role="group" aria-label="选择一枚贴纸"></div>
+    <div class="paper-dialog-end">
+      <span id="stamp-local">只保存在当前浏览器</span>
+      <button type="button" id="unstamp">取下贴纸</button>
+    </div>
+  </dialog>
+
+  <dialog id="sketchbook" class="paper-dialog" aria-labelledby="sketch-title">
+    <div class="paper-dialog-title">
+      <h2 id="sketch-title">大肥鱼的涂鸦本</h2>
+      <button type="button" id="pet-motion" aria-label="暂停大肥鱼的动作" title="暂停大肥鱼的动作">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+          <path class="pause-pet" d="M6 4h4v16H6zm8 0h4v16h-4Z"/>
+          <path class="play-pet" d="M6 3v18l15-9Z"/>
+        </svg>
+      </button>
+      <button type="button" class="paper-close" data-paper-close aria-label="合上涂鸦本">×</button>
+    </div>
+    <div class="sketch-spread">
+      <section class="sketch-pal" aria-label="和大肥鱼互动">
+        <p id="pal-line" role="status">摸摸头，戳戳尾巴，看看我的反应。</p>
+        <button type="button" id="desk-pet" class="pet-target" aria-label="摸摸大肥鱼，戳尾巴让她比耶" title="摸摸头，或戳戳尾巴">
+          <img class="sketch-placeholder" src="assets/fatfish-pencil.webp" alt="" width="530" height="470">
+        </button>
+        <div class="pal-actions">
+          <button type="button" data-play="dress">换装</button>
+          <button type="button" data-play="bubble">吹泡泡</button>
+          <button type="button" data-play="inspire">抽灵感</button>
+        </div>
+      </section>
+      <section class="drawing-page" aria-label="画画和贴纸">
+        <div class="drawing-tools">
+          <div class="pencils" aria-label="画笔颜色" role="group"></div>
+          <div class="drawing-history">
+            <button type="button" id="rubber" title="橡皮擦" aria-label="橡皮擦" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 10-11q1-1 2 0l6 5q1 1 0 2l-9 10H8l-5-4q-1-1 0-2Zm5-5 8 7M12 20h10"/></svg>
+            </button>
+            <button type="button" id="undo-mark" title="撤销" aria-label="撤销" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6m-6-6h12a6 6 0 0 1 0 12h-4" transform="translate(0 -1)"/></svg>
+            </button>
+            <button type="button" id="redo-mark" title="重做" aria-label="重做" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6m6-6H9a6 6 0 0 0 0 12h4" transform="translate(0 -1)"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sketch-paper">
+          <canvas width="1200" height="780" id="ink-paper" aria-label="涂鸦纸，拖动绘画，选好贴纸后轻点放置，键盘方向键移动、回车盖印" tabindex="0"></canvas>
+          <span id="paper-tip">在这里画画，或选一枚下方的贴纸</span>
+        </div>
+        <div class="stamp-strip" role="group" aria-label="选好贴纸后在纸上盖印"></div>
+        <div class="drawing-actions">
+          <button type="button" id="clear-paper">清空</button>
+          <span id="paper-status" role="status">草稿仅存于本机</span>
+          <button type="button" id="save-paper" class="button button-solid">保存图片</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="model-info" class="paper-dialog" aria-labelledby="model-heading">
+    <div class="paper-dialog-title">
+      <h2 id="model-heading">窗边的大肥鱼</h2>
+      <button type="button" data-paper-close class="paper-close" aria-label="关闭模型说明">×</button>
+    </div>
+    <p>鲸鱼娘「溟月」由上善无形创作，ZipZipPipe 设计女仆造型，氵六青制作 Live2D 模型、动作和表情。</p>
+    <p>模型取自 <a href="https://github.com/A8Chann/dsh-pet-live2d/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">A8Chann 的 DS 鲸鱼娘</a>。手记版为她编排了写字抬眼、眨眼和比耶，调整了吹泡泡的节奏，并为网页压缩了贴图。</p>
+    <p>模型及改编美术按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 分享。请署名、仅用于非商业用途，并以相同协议共享改编作品。</p>
+    <p>由 Purism Core、PixiJS 和 untitled-pixi-live2d-engine 在本机渲染。<a href="assets/whale/credits.txt" target="_blank" rel="noopener">作者主页与许可全文</a></p>
+  </dialog>
 </body>
 </html>
